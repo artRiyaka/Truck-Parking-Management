@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#14211c" />
+  <title>Yard map · Bayline</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314211c'/%3E%3Crect x='6' y='7' width='8' height='7' rx='1.5' fill='%23d6f26a'/%3E%3Crect x='18' y='7' width='8' height='7' rx='1.5' fill='%23d6f26a' opacity='.55'/%3E%3Crect x='6' y='18' width='8' height='7' rx='1.5' fill='%23d6f26a' opacity='.55'/%3E%3Crect x='18' y='18' width='8' height='7' rx='1.5' fill='%23d6f26a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#map">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="3" width="8" height="6" rx="1.5"></rect>
+            <rect x="14" y="3" width="8" height="6" rx="1.5" opacity=".55"></rect>
+            <rect x="2" y="13" width="8" height="6" rx="1.5" opacity=".55"></rect>
+            <rect x="14" y="13" width="8" height="6" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span>
+          <strong>Bayline</strong>
+          <em>Parking yard</em>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Primary">
+        <button type="button" data-nav="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          Yard map
+        </button>
+        <button type="button" data-nav="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14.4 16 15 19"></path><circle cx="17" cy="9" r="2.2"></circle><path d="M16.2 14.6c2 .3 3.4 1.5 4 3.4"></path></svg>
+          Customers
+        </button>
+        <button type="button" data-nav="ledger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 10h14M5 15h14M5 20h9"></path></svg>
+          Ledger
+        </button>
+        <button type="button" data-nav="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"></path><path d="M8 16v-5M12 16V8M16 16v-3"></path></svg>
+          Reports
+        </button>
+      </nav>
+      <p class="side-note">Demo records stay in this browser.</p>
+    </aside>
+
+    <main class="main" id="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="view-sub">Main yard</p>
+          <h1 id="view-title">Yard map</h1>
+        </div>
+        <div class="sync-cluster">
+          <div class="pop-wrap">
+            <button type="button" class="sync-pill" id="sheet-pill" aria-expanded="false" aria-haspopup="dialog">
+              <span class="led"></span>
+              <span class="sync-copy">
+                <strong>Google Sheets</strong>
+                <small id="sheet-sub">Parking Master</small>
+              </span>
+            </button>
+            <div class="popover" id="sheet-pop" hidden role="dialog" aria-label="Google Sheets"></div>
+          </div>
+          <div class="pop-wrap">
+            <button type="button" class="sync-pill" id="qb-pill" aria-expanded="false" aria-haspopup="dialog">
+              <span class="led"></span>
+              <span class="sync-copy">
+                <strong>QuickBooks</strong>
+                <small id="qb-sub">Demo ledger</small>
+              </span>
+            </button>
+            <div class="popover" id="qb-pop" hidden role="dialog" aria-label="QuickBooks"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpis" aria-label="Yard totals"></section>
+
+      <div class="filters" id="filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="search" type="search" placeholder="Search spots, customers, invoices" autocomplete="off" />
+        </label>
+        <div class="chips" id="chips"></div>
+        <span class="shown" id="shown-count" hidden></span>
+        <button type="button" class="btn primary" id="add-btn">Add spot</button>
+      </div>
+
+      <section id="view-map" class="view">
+        <div class="map-stage">
+          <div class="viewport" id="viewport">
+            <div id="sizer">
+              <div id="world">
+                <div id="yard"></div>
+              </div>
+            </div>
+          </div>
+          <div class="map-hud">
+            <ul class="legend" id="legend">
+              <li><i class="swatch" data-status="paid"></i> Paid <b id="lg-paid">0</b></li>
+              <li><i class="swatch" data-status="overdue"></i> Overdue <b id="lg-overdue">0</b></li>
+              <li><i class="swatch" data-status="pending"></i> Pending <b id="lg-pending">0</b></li>
+              <li><i class="swatch" data-status="available"></i> Available <b id="lg-available">0</b></li>
+              <li><i class="swatch" data-status="reserved"></i> Reserved <b id="lg-reserved">0</b></li>
+              <li><i class="bolt-key"></i> Power</li>
+              <li id="legend-queued"><i class="dot-key"></i> In QuickBooks <b id="lg-queued">0</b></li>
+            </ul>
+            <div class="zoom">
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <span id="zoom-label">100%</span>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-fit">Fit</button>
+            </div>
+          </div>
+        </div>
+        <p class="map-hint">Click a spot for the lease. Drag the yard to pan. Pinch or Ctrl-scroll to zoom.</p>
+      </section>
+      <section id="view-customers" class="view" hidden></section>
+      <section id="view-ledger" class="view" hidden></section>
+      <section id="view-reports" class="view" hidden></section>
+    </main>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-labelledby="drawer-title">
+    <div class="drawer-scroll" id="drawer-body"></div>
+  </aside>
+  <div class="tip" id="tip" hidden></div>
+  <div class="modal-back" id="modal-root" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
